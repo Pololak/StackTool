@@ -10,5 +10,12 @@
 	"name": "Stack Tool",
 	"version": "v1.0.0",
 	"developers": ["Pololak", "Taswert"],
+	"resources": {
+		"spritesheets": {
+			"StackToolBtn": [
+				"resources/edit_stackToolBtn_001.png"
+			]
+		}
+	},
 	"description": ""
 }

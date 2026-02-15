@@ -5,7 +5,7 @@
 
 using namespace geode::prelude;
 
-class StackToolPopup : public geode::Popup, TextInputDelegate {
+class StackToolPopup : public geode::Popup {
 protected:
     // Copies
     geode::TextInput* m_copiesInput = nullptr;
@@ -48,6 +48,13 @@ protected:
 
         this->setTitle("Stack Tool", "goldFont.fnt", .8f, 15.f);
 
+        auto xLabel = CCLabelBMFont::create("X", "bigFont.fnt");
+        xLabel->setColor(ccc3(0, 225, 255));
+        xLabel->setScale(.4f);
+        auto yLabel = CCLabelBMFont::create("Y", "bigFont.fnt");
+        yLabel->setColor(ccc3(255, 50, 50));
+        yLabel->setScale(.4f);
+
         // Copies
 
         auto copiesLabel = CCLabelBMFont::create("Copies", "goldFont.fnt");
@@ -58,7 +65,6 @@ protected:
         m_copiesInput = geode::TextInput::create(60.f, "C");
         m_copiesInput->setString(CCString::createWithFormat("%d", m_copies)->getCString());
         m_copiesInput->setPosition(175.f, 190.f);
-        m_copiesInput->setDelegate(this);
         m_copiesInput->setMaxCharCount(6);
         m_copiesInput->setFilter("0123456789");
         m_copiesInput->setCallback([this](std::string const& num) {
@@ -78,7 +84,6 @@ protected:
         m_xPosInput = geode::TextInput::create(60.f, "X");
         m_xPosInput->setString(CCString::createWithFormat("%.2f", m_xPos)->getCString());
         m_xPosInput->setPosition(52.5f, 140.f);
-        m_xPosInput->setDelegate(this);
         m_xPosInput->setMaxCharCount(9);
         m_xPosInput->setFilter("0123456789.-");
         m_xPosInput->setCallback([this](std::string const& num) {
@@ -86,12 +91,13 @@ protected:
                 m_xPos = value.unwrap();
             }
         });
+        xLabel->setPositionY(30.f);
+        m_xPosInput->addChild(xLabel);
         m_mainLayer->addChild(m_xPosInput);
 
         m_yPosInput = geode::TextInput::create(60.f, "Y");
         m_yPosInput->setString(CCString::createWithFormat("%.2f", m_yPos)->getCString());
         m_yPosInput->setPosition(122.5f, 140.f);
-        m_yPosInput->setDelegate(this);
         m_yPosInput->setMaxCharCount(9);
         m_yPosInput->setFilter("0123456789.-");
         m_yPosInput->setCallback([this](std::string const& num) {
@@ -99,6 +105,8 @@ protected:
                 m_yPos = value.unwrap();
             }
         });
+        yLabel->setPositionY(30.f);
+        m_yPosInput->addChild(yLabel);
         m_mainLayer->addChild(m_yPosInput);
 
         // Rot
@@ -111,7 +119,6 @@ protected:
         m_rotInput = geode::TextInput::create(60.f, "Rot");
         m_rotInput->setString(CCString::createWithFormat("%.2f", m_rot)->getCString());
         m_rotInput->setPosition(87.5f, 90.f);
-        m_rotInput->setDelegate(this);
         m_rotInput->setMaxCharCount(9);
         m_rotInput->setFilter("0123456789.-");
         m_rotInput->setCallback([this](std::string const& num) {
@@ -124,7 +131,6 @@ protected:
         m_rotXInput = geode::TextInput::create(60.f, "X");
         m_rotXInput->setString(CCString::createWithFormat("%.2f", m_rotX)->getCString());
         m_rotXInput->setPosition(52.5f, 55.f);
-        m_rotXInput->setDelegate(this);
         m_rotXInput->setMaxCharCount(9);
         m_rotXInput->setFilter("0123456789.-");
         m_rotXInput->setCallback([this](std::string const& num) {
@@ -132,12 +138,13 @@ protected:
                 m_rotX = value.unwrap();
             }
         });
+        xLabel->setPositionY(30.f);
+        m_rotXInput->addChild(xLabel);
         m_mainLayer->addChild(m_rotXInput);
 
         m_rotYInput = geode::TextInput::create(60.f, "Y");
         m_rotYInput->setString(CCString::createWithFormat("%.2f", m_rotY)->getCString());
         m_rotYInput->setPosition(122.5f, 55.f);
-        m_rotYInput->setDelegate(this);
         m_rotYInput->setMaxCharCount(9);
         m_rotYInput->setFilter("0123456789.-");
         m_rotYInput->setCallback([this](std::string const& num) {
@@ -145,6 +152,8 @@ protected:
                 m_rotY = value.unwrap();
             }
         });
+        yLabel->setPositionY(30.f);
+        m_rotYInput->addChild(yLabel);
         m_mainLayer->addChild(m_rotYInput);
 
         // Z Order
@@ -157,7 +166,6 @@ protected:
         m_zOrderInput = geode::TextInput::create(60.f, "Z");
         m_zOrderInput->setString(CCString::createWithFormat("%d", m_zOrder)->getCString());
         m_zOrderInput->setPosition(262.5f, 140.f);
-        m_zOrderInput->setDelegate(this);
         m_zOrderInput->setMaxCharCount(4);
         m_zOrderInput->setFilter("0123456789-");
         m_zOrderInput->setCallback([this](std::string const& num) {
@@ -177,7 +185,6 @@ protected:
         m_scaleInput = geode::TextInput::create(60.f, "S");
         m_scaleInput->setString(CCString::createWithFormat("%.2f", m_scale)->getCString());
         m_scaleInput->setPosition(262.5f, 90.f);
-        m_scaleInput->setDelegate(this);
         m_scaleInput->setMaxCharCount(9);
         m_scaleInput->setFilter("0123456789.-");
         m_scaleInput->setCallback([this](std::string const& num) {
@@ -190,7 +197,6 @@ protected:
         m_scaleXInput = geode::TextInput::create(60.f, "X");
         m_scaleXInput->setString(CCString::createWithFormat("%.2f", m_scaleX)->getCString());
         m_scaleXInput->setPosition(227.5f, 55.f);
-        m_scaleXInput->setDelegate(this);
         m_scaleXInput->setMaxCharCount(9);
         m_scaleXInput->setFilter("0123456789.-");
         m_scaleXInput->setCallback([this](std::string const& num) {
@@ -198,12 +204,13 @@ protected:
                 m_scaleX = value.unwrap();
             }
         });
+        xLabel->setPositionY(30.f);
+        m_scaleXInput->addChild(xLabel);
         m_mainLayer->addChild(m_scaleXInput);
 
         m_scaleYInput = geode::TextInput::create(60.f, "Y");
         m_scaleYInput->setString(CCString::createWithFormat("%.2f", m_scaleY)->getCString());
         m_scaleYInput->setPosition(297.5f, 55.f);
-        m_scaleYInput->setDelegate(this);
         m_scaleYInput->setMaxCharCount(9);
         m_scaleYInput->setFilter("0123456789.-");
         m_scaleYInput->setCallback([this](std::string const& num) {
@@ -211,6 +218,8 @@ protected:
                 m_scaleY = value.unwrap();
             }
         });
+        yLabel->setPositionY(30.f);
+        m_scaleYInput->addChild(yLabel);
         m_mainLayer->addChild(m_scaleYInput);
 
         auto onStackSpr = ButtonSprite::create("Stack", "goldFont.fnt", "GJ_button_01.png");
@@ -306,7 +315,7 @@ class $modify(PolzEditorUI, EditorUI) {
     void createMoveMenu() {
         EditorUI::createMoveMenu();
 
-        this->m_editButtonBar->m_buttonArray->addObject(this->getSpriteButton("edit_rightBtn3_001.png", menu_selector(PolzEditorUI::onStackTool), nullptr, .9f));
+        this->m_editButtonBar->m_buttonArray->addObject(this->getSpriteButton("edit_stackToolBtn_001.png"_spr, menu_selector(PolzEditorUI::onStackTool), nullptr, .9f));
         m_editButtonBar->reloadItems(GameManager::sharedState()->getIntGameVariable("0049"), GameManager::sharedState()->getIntGameVariable("0050"));
     }
 };
