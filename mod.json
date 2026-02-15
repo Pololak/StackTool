@@ -17,5 +17,8 @@
 			]
 		}
 	},
-	"description": ""
+	"links": {
+		"source": "https://github.com/Pololak/StackTool"
+	},
+	"description": "Stacker tool."
 }
