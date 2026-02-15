@@ -1,0 +1,11 @@
+{
+	"geode": "5.0.0-beta.1",
+	"gd": {
+		"win": "2.2081"
+	},
+	"id": "pololak.stack-tool",
+	"name": "Stack Tool",
+	"version": "v1.0.0",
+	"developers": ["Pololak", "Taswert"],
+	"description": ""
+}
